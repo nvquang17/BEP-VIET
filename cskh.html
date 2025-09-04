@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        /* Định dạng tiêu đề */
+header {
+    background-color: #c98888;
+    color: #131212;
+    text-align: center;
+    padding: 10px;
+    font-family: 'Signika', sans-serif;
+}
+
+/* Định dạng container chung */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Định dạng danh sách tin nhắn */
+.message-list {
+    list-style: none;
+    padding: 0;
+}
+
+.message {
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.message h2 {
+    margin: 0;
+}
+
+/* Định dạng khung phản hồi */
+.message-reply {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin-top: 20px;
+    display: none;
+}
+
+.message-reply h2 {
+    margin: 0;
+}
+
+.message-reply label {
+    display: block;
+    margin: 10px 0;
+}
+
+.message-reply textarea {
+    width: 100%;
+    padding: 5px;
+    margin: 5px 0;
+    border: 1px solid #ddd;
+}
+
+.message-reply button {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+/* Định dạng phần đường dẫn về trang chủ */
+.back-to-home {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.back-to-home a {
+    text-decoration: none;
+    background-color: #f5c8c8;
+    color: #0e0e0e;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.back-to-home a:hover {
+    background-color: #555;
+}
+
+
+    </style>
+<head>
+    <!-- ... (các thẻ meta và link) ... -->
+</head>
+<body>
+    <header>
+        <h1>Quản Lý Tin Nhắn Khách Hàng</h1>
+    </header>
+
+    <div class="container">
+        <ul class="message-list" id="messageList">
+            <li class="message" data-id="1">
+                <h2>Tin nhắn từ khách hàng 1</h2>
+                <p>Công dụng của sản phẩm là gì?
+                    Trên thị trường sản phẩm có giá bán bao nhiêu?</p>
+            </li>
+            <li class="message" data-id="2">
+                <h2>Tin nhắn từ khách hàng 2</h2>
+                <p>Sản phẩm có nguồn gốc xuất xứ đến từ đâu và có uy tín không?
+                    Sản phẩm được người sử dụng đánh giá tốt hay xấu nhiều hơn?</p>
+            </li>
+            <li class="message" data-id="3">
+                <h2>Tin nhắn từ khách hàng 3</h2>
+                <p>Sản phẩm đó là hàng chính hãng hay hàng nhái?
+                    Trên thị trường có xuất hiện sản phẩm nào tương tự không?</p>
+            </li>
+            <li class="message" data-id="4">
+                <h2>Tin nhắn từ khách hàng 4</h2>
+                <p>Sản phẩm được hướng tới đối tượng khách hàng nào?
+                    Những thành phần chính của sản phẩm gồm những gì, có tốt cho sức khỏe không, có chứa các chất hay vật liệu nào gây ra tác dụng phụ không?</p>
+            </li>
+            <!-- Thêm các tin nhắn khác từ khách hàng -->
+        </ul>
+
+        <div class="message-reply" id="messageReply" style="display: none;">
+            <h2>Phản hồi cho <span id="customerName"></span></h2>
+            <form action="#" method="post">
+                <label for="reply">Nội dung phản hồi:</label>
+                <textarea id="reply" name="reply" rows="4" required></textarea>
+
+                <button type="submit">Gửi Phản Hồi</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const messageList = document.getElementById('messageList');
+        const messageReply = document.getElementById('messageReply');
+        const customerName = document.getElementById('customerName');
+
+        // Lắng nghe sự kiện khi một tin nhắn được chọn
+        messageList.addEventListener('click', (event) => {
+            const message = event.target.closest('.message');
+            if (message) {
+                // Lấy ID của tin nhắn được chọn và tên của khách hàng
+                const messageId = message.getAttribute('data-id');
+                const customerNameText = message.querySelector('h2').textContent;
+
+                // Hiển thị tên khách hàng trong phần phản hồi
+                customerName.textContent = customerNameText;
+
+                // Hiển thị khung phản hồi và thực hiện tương tác với tin nhắn có ID tương ứng
+                messageReply.style.display = 'block';
+                // Tại đây, bạn có thể thực hiện các tác vụ cụ thể như gửi phản hồi cho tin nhắn có ID là `messageId`
+            }
+        });
+    </script>
+    
+    <footer>
+        <div class="container">
+            <!-- Các phần khác của footer ở đây -->
+    
+            <!-- Đường dẫn về trang chủ -->
+            <div class="back-to-home">
+                <a href="index1.html">Trang chủ</a>
+            </div>
+        </div>
+    </footer>
+
+  
+</body>
+</html>

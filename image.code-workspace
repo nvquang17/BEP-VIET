@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"name": "image",
+			"path": "../../cuối kỳ (1)/Web nội thất/image"
+		},
+		{
+			"name": "web đồ gia dụng",
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "web đồ gia dụng"
+	}
+}

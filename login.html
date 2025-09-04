@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        
+        <h2>Đăng Nhập</h2>
+        <form action="login_process.php" method="post">
+            <div class="form-group">
+                <label for="username">Tên đăng nhập:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Mật khẩu:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit">Đăng Nhập</button><br><br>
+            <button type="submit" onclick="window.location.href='index1.html'">Đăng Nhập Cho Admin</button>
+
+        </form>
+        <div class="social-login">
+            <p>Đăng nhập bằng:</p>
+            <a href="#" class="facebook-login">Facebook</a>
+            <a href="#" class="google-login">Google</a>
+        </div>
+        <p>Bạn chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thanh toán</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Thanh toán</h1>
+    <div class="shipping-address">
+        <h1>Thông tin địa chỉ giao hàng</h1>
+        <label for="name">Tên:</label>
+        <input type="text" id="name" name="name">
+        <label for="address">Địa chỉ:</label>
+        <input type="text" id="address" name="address">
+        <label for="phone">Số điện thoại:</label>
+        <input type="text" id="phone" name="phone">
+    </div>
+    
+    <form id="paymentForm" action="#" method="post" onsubmit="return validateForm()">
+        <h2>Chọn phương thức thanh toán:</h2>
+        <input type="radio" name="payment_method" value="COD" id="cod"> <label for="cod">Thanh toán khi nhận hàng (COD)</label><br>
+        <input type="radio" name="payment_method" value="card" id="card"> <label for="card">Thanh toán bằng thẻ</label><br>
+
+        <div id="cardDetails" style="display: none;">
+            <h2>Thông tin thẻ</h2>
+            <label for="card_number">Số thẻ:</label>
+            <input type="text" id="card_number" name="card_number"><br>
+            <label for="cardholder_name">Tên chủ thẻ:</label>
+            <input type="text" id="cardholder_name" name="cardholder_name" required><br>
+            <label for="expiration_date">Ngày hết hạn:</label>
+            <input type="text" id="expiration_date" name="expiration_date"><br>
+            <label for="cvv">CVV:</label>
+            <input type="text" id="cvv" name="cvv" required><br>
+        </div>
+
+        <button type="submit">Thanh Toán Ngay</button>
+    </form>
+
+    <script>
+        function validateForm() {
+            // Kiểm tra xem thông tin đã điền đủ chưa
+            var name = document.getElementById('name').value;
+            var address = document.getElementById('address').value;
+            var phone = document.getElementById('phone').value;
+
+            if (name === '' || address === '' || phone === '') {
+                // Nếu thông tin chưa đủ, chuyển hướng tới một trang bất kì
+                window.location.href = 'error.html';
+                return false; // Ngăn form submit
+            } else {
+                // Nếu thông tin đủ, chuyển hướng tới trang "done.html"
+                window.location.href = 'done.html';
+                return false; // Ngăn form submit
+            }
+        }
+
+        const cardDetails = document.getElementById('cardDetails');
+        const cardRadio = document.getElementById('card');
+        const codRadio = document.getElementById('cod');
+
+        cardRadio.addEventListener('change', function () {
+            if (cardRadio.checked) {
+                cardDetails.style.display = 'block';
+            }
+        });
+
+        codRadio.addEventListener('change', function () {
+            if (codRadio.checked) {
+                cardDetails.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
